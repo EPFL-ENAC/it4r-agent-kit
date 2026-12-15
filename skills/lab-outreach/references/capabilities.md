@@ -22,6 +22,12 @@ then use the wiki version.
   lorach-vr-calibration-prototype, lpdi-sparc-pipeline.
 - Maintenance, reproducibility, and key-person risk reduction for existing
   lab software.
+- Embedded RSE: integrate a research software engineer into the lab at an
+  agreed percentage (for example 10 to 25 percent), with on-site presence once
+  a week to fit into the lab's research processes. This mirrors the SV-IT
+  data manager placement model in the SV faculty. The alternative is project
+  mode with a defined objective; only effective hours are billed, at the FNS
+  U1 rate of 98 CHF per hour.
 
 ### Data management
 
