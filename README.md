@@ -28,6 +28,16 @@ Three things live here:
     task: justification, alternatives, overlooked trade-offs.
   - `socratic-mode` — work a task without being handed the answer: guiding
     questions and hints one step at a time, the user writes the code.
+  - `lab-brief` — scout an EPFL lab, person, poster, or paper into a
+    ground-truth brief in the outreach KB, with prior-contact and landscape
+    checks.
+  - `lab-outreach` — triage lab briefs and draft cold-call outreach emails
+    where every support offer passes a grounding audit.
+  - `lab-meeting-prep` — prepare a scheduled lab meeting: research
+    understanding first, then a support pitch grounded in IT4R's real
+    capabilities.
+  - `log-contact` — file any lab contact into the outreach KB from rough
+    notes or a transcript.
 - **`hooks/`** — a credential guard the plugin registers for free:
   `credential-guard.sh` refuses the agent's own `Write`/`Edit`/`Bash` call
   when it would put a live credential on disk or into a commit, backed by the
@@ -54,7 +64,7 @@ claude plugin install it4r-agent-kit
 
 Or the same two commands inside a Claude Code session, as `/plugin marketplace
 add …` and `/plugin install …`. Check what landed with `claude plugin details
-it4r-agent-kit` — you should see nine skills; their descriptions are the
+it4r-agent-kit` — you should see thirteen skills; their descriptions are the
 always-on cost.
 
 **Vendored into one project** — committed, so the whole team gets the rules on
