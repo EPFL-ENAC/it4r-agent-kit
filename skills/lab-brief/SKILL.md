@@ -1,6 +1,6 @@
 ---
 name: lab-brief
-description: Use when scouting an EPFL lab or researcher for outreach — an EPFL person name, a lab, a poster, or a paper must become a ground-truth brief in the outreach KB. Resolves the anchor, runs the prior-contact and landscape checks, and writes or updates labs/<slug>.md. Not for drafting outreach (lab-outreach) or meeting prep (lab-meeting-prep).
+description: Use when scouting an EPFL lab or researcher for outreach — an EPFL person name, a lab, a poster, or a paper must become a ground-truth brief in the OKF outreach KB. Resolves the anchor, runs the prior-contact and landscape checks, and writes or updates the Lab concept at labs/<slug>.md. Not for drafting outreach (lab-outreach) or meeting prep (lab-meeting-prep).
 user-invocable: true
 ---
 
@@ -9,9 +9,9 @@ user-invocable: true
 Turn an outreach anchor into ground truth. The anchor is one of: an EPFL
 person, a lab, a poster from an event, or a paper. The output is one living
 brief per lab at `labs/<slug>.md` in the outreach knowledge base, the repo
-`EPFL-ENAC/it4r-outreach-kb` (private). The brief is what lab-outreach and
-lab-meeting-prep build on; this skill does not draft emails and does not
-prepare meetings.
+`EPFL-ENAC/it4r-outreach-kb` (private), an OKF v0.3 bundle. The brief is what
+lab-outreach and lab-meeting-prep build on; this skill does not draft emails
+and does not prepare meetings.
 
 ## When to invoke
 
@@ -24,9 +24,9 @@ prepare meetings.
 - A local clone of the outreach KB. Record the path once per setup; the
   founding setup uses `/Outreach/it4r-outreach-kb`. If the clone or
   `scripts/build_pipeline.py` is missing, stop and ask instead of improvising.
-- The KB repo README defines the schema: frontmatter fields, statuses, file
-  naming. Where this skill and the README disagree, the README wins; fix
-  this skill via a PR in this kit repo.
+- The KB repo README defines the schema: concept types, frontmatter fields,
+  stages, file naming. Where this skill and the README disagree, the README
+  wins; fix this skill via a PR in this kit repo.
 
 ## Depth dial
 
@@ -62,19 +62,35 @@ prepare meetings.
    in-team software engineers or data scientists (news, GitHub, job ads),
    school-level data managers, other EPFL support units, prior IT4R contact.
    Every claim carries its source or an explicit unverified mark.
-5. Write or update the brief: flat frontmatter (lab, name, pi, institution,
-   status, last_contact); TODO for unknowns, never invented values; the
-   landscape and prior-contact section near the top; a notes section for
-   candid assessments.
-6. Rebuild the pipeline view (`python3 scripts/build_pipeline.py` inside the
-   repo, must exit 0). Commit with the user's git identity. Never push; the
-   user pushes.
-7. Report: brief path, status set, landscape findings, prior-contact findings
-   with sources, open TODOs.
+5. Write or update the brief as an OKF Lab concept:
+   - Frontmatter: `type: Lab`, `title` (lab name), `description` (one
+     sentence), `x-it4r-pi`, `x-it4r-institution`, `x-it4r-affiliation`,
+     `x-it4r-stage`, `x-it4r-last-contact`, `x-it4r-event` when the anchor
+     is an event, and `generated: {by: <tool>/<model>, at: <RFC 3339 UTC>}`.
+   - Add `sources` entries (`id`, `resource`, `title`) for in-bundle poster
+     cards and for external URLs the brief actually rests on. Card paths are
+     `/sources/foundations-day-2026/<card>.md` with spaces percent-encoded.
+     Never invent a source; omit `sources` when there is none.
+   - TODO for unknowns, never invented values. The landscape and
+     prior-contact section sits near the top; a notes section holds candid
+     assessments.
+6. Rebuild the pipeline view and directory indexes
+   (`python3 scripts/build_pipeline.py` inside the repo, must exit 0).
+   Append a dated bullet to `log.md`. Commit with the user's git identity.
+   Never push; the user pushes.
+7. Report: brief path, `x-it4r-stage` set, landscape findings, prior-contact
+   findings with sources, open TODOs.
 
 ## Rules
 
 - One living brief per lab. Update, never fork.
+- Follow OKF v0.3: every concept carries `type`, `title`, and `description`;
+  funnel state is `x-it4r-stage` (active, latent, dropped). OKF `status` is
+  reserved for draft, stable, deprecated, and is not funnel state.
+- Update `generated` on every meaningful create or edit, with your tool and
+  model as `<producer>/<version>` (never `human:`). Never write `verified`
+  unless a named person confirmed the content and stated their id
+  (`human:<id>`); never backfill verification.
 - Never invent values. TODO marks unknowns; unverified claims say so in text.
 - Distill: short full sentences, capital first letters.
 
@@ -86,5 +102,5 @@ prepare meetings.
 ## Verification
 
 - The pipeline script exits 0, the tree is committed, nothing was pushed.
-- Every landscape and prior-contact claim carries a source or an unverified
-  mark.
+- Every concept carries `type`, `title`, and `description`; every landscape
+  and prior-contact claim carries a source or an unverified mark.
